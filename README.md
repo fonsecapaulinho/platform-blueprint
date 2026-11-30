@@ -29,7 +29,7 @@ Para login Google, configure as variáveis descritas em “Configurar Google OAu
 - `/forgot-password`: solicitação do código de recuperação por e-mail.
 - `/verify-code`: tela separada para informar o código de recuperação.
 - `/reset-password`: tela para criar e confirmar uma nova senha, após a etapa de código.
-- `/demo-access`: escolha **Continue as a student** ou **Continue as a teacher** para abrir a demonstração, sem credenciais.
+- O login de demonstração por e-mail em `/sign-in` leva diretamente ao `/dashboard` do perfil selecionado. `/demo-access` continua disponível como atalho opcional para explorar os perfis sem credenciais.
 - `/dashboard`: visão por perfil com sessão simulada. Aluno: tarefas pendentes e entregues, nível e acesso a `/assignments`. Professor: fila de revisão, aulas recentes, biblioteca (`/library`) e alunos (`/students`). Detalhes de atividade, edição e correção ainda são telas reservadas. A sessão de demonstração não autoriza acesso a dados reais.
 - English (US) interface, 404 page, reusable components, and design-system tokens.
 

@@ -29,6 +29,18 @@ async function checkLayout(page) {
       page.on("pageerror", e => errors.push(e.message));
       await page.goto(`${base}/dashboard`);
       await page.waitForURL("**/sign-in?from=session-expired");
+      if (role === "teacher") await page.getByRole("button", { name: "Teacher", exact: true }).click();
+      const login = page.getByRole("form", { name: new RegExp(role, "i") });
+      await login.getByLabel("Email", { exact: true }).fill(role === "teacher" ? "professor@example.com" : "aluno@example.com");
+      await login.getByLabel("Password", { exact: true }).fill("incorrect");
+      await login.getByRole("button", { name: "Sign in", exact: true }).click();
+      await login.getByRole("alert").waitFor();
+      await login.getByLabel("Password", { exact: true }).fill("Demo123!");
+      await login.getByRole("button", { name: "Sign in", exact: true }).click();
+      await page.waitForURL("**/dashboard");
+      await page.reload();
+      await page.getByRole("heading", { name: role === "student" ? "Submitted work" : "Review queue" }).waitFor();
+      await context.clearCookies();
       await page.goto(`${base}/demo-access`);
       await page.getByRole("button", { name: `Continue as a ${role}` }).click();
       await page.waitForURL("**/dashboard");
