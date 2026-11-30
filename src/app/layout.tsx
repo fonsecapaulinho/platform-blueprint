@@ -10,5 +10,12 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en-US"><body><LocaleProvider><SkipLink/>{children}</LocaleProvider></body></html>;
+  return (
+    <html lang="en-US">
+      {/* Grammarly may add attributes to body before React hydrates. */}
+      <body suppressHydrationWarning>
+        <LocaleProvider><SkipLink/>{children}</LocaleProvider>
+      </body>
+    </html>
+  );
 }
