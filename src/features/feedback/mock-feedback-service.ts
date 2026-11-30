@@ -6,9 +6,12 @@ import type { FeedbackService } from "./feedback-service";
 export const mockFeedbackService: FeedbackService = {
   getForSubmission: (submissionId) =>
     transport(() => {
-      const found = feedback.find((f) => f.submissionId === submissionId);
+      const found = feedback.find((f) => f.submissionId === submissionId && f.source === "teacher");
       return found === undefined ? null : clone(found);
     }),
+
+  listForSubmission: (submissionId) =>
+    transport(() => clone(feedback.filter((f) => f.submissionId === submissionId))),
 
   save: (submissionId, teacherId, draft) =>
     transport(() => {
@@ -29,7 +32,7 @@ export const mockFeedbackService: FeedbackService = {
         state: "ready",
         createdAt: new Date().toISOString(),
       };
-      const index = feedback.findIndex((f) => f.submissionId === submissionId);
+      const index = feedback.findIndex((f) => f.submissionId === submissionId && f.source === "teacher");
       if (index === -1) feedback.push(saved);
       else feedback[index] = saved;
       assignment.status = "reviewed";

@@ -117,5 +117,7 @@
   .main { padding-bottom: 0; }
   .card, .cardFace { padding-block: var(--space-4); }
   .card .formHeader { margin-bottom: var(--space-3); }
+  .card .form { gap: var(--space-2); }
+  .card .backRow { margin-top: var(--space-1); }
   .footer { padding: var(--space-1) 0; }
 }

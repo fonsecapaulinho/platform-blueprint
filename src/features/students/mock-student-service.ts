@@ -2,7 +2,12 @@ import { students } from "@/shared/data/fixtures";
 import { ServiceError, clone, required, transport } from "@/shared/data/mock-transport";
 import type { StudentService } from "./student-service";
 
-const slug = (name: string) => `student-${name.trim().toLowerCase().split(/\s+/)[0]}`;
+const slug = (name: string) => {
+  const base = `student-${name.trim().toLowerCase().split(/\s+/)[0].replace(/[^a-z0-9]+/g, "") || "new"}`;
+  let id = base;
+  for (let n = 2; students.some((s) => s.id === id); n += 1) id = `${base}-${n}`;
+  return id;
+};
 
 export const mockStudentService: StudentService = {
   list: (teacherId) => transport(() => clone(students.filter((s) => s.teacherId === teacherId))),

@@ -1,5 +1,5 @@
-import { assignments, lessons, students } from "@/shared/data/fixtures";
-import { clone, required, transport } from "@/shared/data/mock-transport";
+import { assignments, lessons, students, submissions } from "@/shared/data/fixtures";
+import { ServiceError, clone, required, transport } from "@/shared/data/mock-transport";
 import type { Assignment, AssignmentStatus } from "@/shared/domain";
 import type { AssignmentService, AssignmentView } from "./assignment-service";
 
@@ -13,11 +13,14 @@ export function resolveStatus(assignment: Assignment, now = new Date()): Assignm
 function toView(assignment: Assignment): AssignmentView {
   const lesson = required(lessons.find((l) => l.id === assignment.lessonId), "Lesson");
   const student = required(students.find((s) => s.id === assignment.studentId), "Student");
+  const submission = submissions.find((s) => s.assignmentId === assignment.id);
   return {
     ...assignment,
     status: resolveStatus(assignment),
     lesson: { id: lesson.id, title: lesson.title, summary: lesson.summary, level: lesson.level },
     student: { id: student.id, name: student.name, level: student.level },
+    submissionId: submission?.id ?? null,
+    attemptCount: submission?.attempts.length ?? 0,
   };
 }
 
@@ -37,6 +40,9 @@ export const mockAssignmentService: AssignmentService = {
       const assignedAt = new Date().toISOString();
       const created = draft.studentIds.map((studentId) => {
         required(students.find((s) => s.id === studentId), "Student");
+        if (assignments.some((a) => a.studentId === studentId && a.lessonId === draft.lessonId)) {
+          throw new ServiceError("conflict", "That lesson is already assigned to this student.");
+        }
         const assignment: Assignment = {
           id: `assignment-${studentId}-${draft.lessonId}`,
           lessonId: draft.lessonId,

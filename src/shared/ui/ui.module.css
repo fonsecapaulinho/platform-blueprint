@@ -24,3 +24,12 @@
 .success { background: var(--color-success-soft); border-color: var(--color-success); color: var(--color-success); }
 
 .adorned:focus, .adorned:focus-visible { padding-right: 53px; }
+.textarea { min-height: 8rem; resize: vertical; line-height: 1.5; font: inherit; }
+.inline { width: auto; min-height: 44px; padding: 8px 14px; }
+.danger { background: white; border-color: var(--color-danger); color: var(--color-danger); }
+.danger:hover:not(:disabled) { background: var(--color-danger-soft); }
+.ghost { background: transparent; color: var(--color-ink); }
+.ghost:hover:not(:disabled) { background: var(--color-surface-soft); }
+a.button { text-decoration: none; }
+a.primary:hover { color: white; }
+a.secondary, a.ghost, a.secondary:hover, a.ghost:hover { color: var(--color-ink); }

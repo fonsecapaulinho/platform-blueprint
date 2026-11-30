@@ -1,7 +1,22 @@
 import type { SVGProps } from "react";
 
-type IconName = "arrow" | "back" | "eye" | "eye-off" | "check" | "book" | "spark" | "home" | "people" | "menu" | "close";
+export type IconName = "arrow" | "back" | "eye" | "eye-off" | "check" | "book" | "spark" | "home" | "people" | "menu" | "close"
+  | "search" | "plus" | "edit" | "copy" | "clock" | "circle" | "half" | "alert" | "file" | "link" | "video" | "audio" | "trash" | "user";
 const paths: Record<IconName, React.ReactNode> = {
+  search: <><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></>,
+  plus: <path d="M12 5v14M5 12h14" />,
+  edit: <path d="M4 20h4L19 9l-4-4L4 16v4Zm10-14 4 4" />,
+  copy: <><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></>,
+  clock: <><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></>,
+  circle: <circle cx="12" cy="12" r="8" />,
+  half: <><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></>,
+  alert: <><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4m0 3v.01"/></>,
+  file: <><path d="M14 3H6v18h12V7l-4-4Z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></>,
+  link: <path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1m-2 8a4 4 0 0 0-6 0l-1 1" />,
+  video: <><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></>,
+  audio: <path d="M9 18V6l11-2v12M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm11-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />,
+  trash: <path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3" />,
+  user: <><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></>,
   menu: <path d="M4 7h16M4 12h16M4 17h16" />,
   close: <path d="M6 6l12 12M18 6 6 18" />,
   home: <path d="m3 10 9-7 9 7M5 9v11h5v-6h4v6h5V9" />,

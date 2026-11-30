@@ -69,6 +69,9 @@ export const mockSubmissionService: SubmissionService = {
       return found === undefined ? null : clone(found);
     }),
 
+  get: (submissionId) =>
+    transport(() => clone(toView(required(submissions.find((s) => s.id === submissionId), "Submission")))),
+
   saveAttempt: (assignmentId, draft: AttemptDraft) =>
     transport(() => {
       const assignment = required(assignments.find((a) => a.id === assignmentId), "Assignment");

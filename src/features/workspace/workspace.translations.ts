@@ -16,5 +16,13 @@ export const workspaceMessages = {
     menu: "Menu", openMenu: "Open menu", closeMenu: "Close menu",
     status: { "in-progress": "In progress", "not-started": "Not started", reviewed: "Reviewed", submitted: "Submitted", overdue: "Overdue" },
     denied: (role: string) => `This page is only available in the ${role} workspace.`,
+    due: "Due", noDue: "No due date", attempt: (n: number) => `${n} ${n === 1 ? "activity" : "activities"} answered`,
+    noAttempt: "Not started yet",
+    search: "Search", allStatuses: "All statuses", statusFilter: "Status", clearFilters: "Clear filters",
+    results: (n: number) => `${n} ${n === 1 ? "result" : "results"}`,
+    noMatches: "Nothing matches these filters.",
+    continueNext: "Continue next lesson", newLesson: "New lesson", addStudent: "Add student",
+    assignSomething: "Assign a lesson from the library",
+    filterAssignments: "Filter assignments", filterLessons: "Filter lessons", filterStudents: "Filter students",
   },
 };
