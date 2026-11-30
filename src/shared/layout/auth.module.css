@@ -79,3 +79,43 @@
 .cardFace label + div { margin-top: var(--space-1); }
 @media (max-width: 480px) { .cardFace { padding: var(--space-6); } }
 @media (prefers-reduced-motion: reduce) { .cardFlipper { transition: none; } }
+
+/* Fit the whole auth screen in common laptop/phone viewports without page scroll. */
+@media (max-height: 1000px) and (min-height: 621px) {
+  .header { min-height: 64px; }
+  .main { padding-top: 0; padding-bottom: var(--space-2); }
+  .card, .cardFace { padding-block: var(--space-6); }
+  .card .formHeader { margin-bottom: var(--space-5); }
+  .card .formHeader h1 { margin-bottom: var(--space-2); }
+  .card .oauthForm { margin-bottom: var(--space-4); }
+  .card .divider { margin-bottom: var(--space-4); }
+  .card .form { gap: var(--space-4); }
+  .card .signupPrompt { margin-top: var(--space-4); }
+  .footer { padding: var(--space-3) 0; }
+}
+@media (max-height: 860px) and (min-height: 621px) {
+  .header { min-height: 56px; }
+  .card, .cardFace { padding-block: var(--space-5); }
+  .card .formHeader { margin-bottom: var(--space-4); }
+  .card .formHeader h1 { font-size: 1.5rem; }
+  .card .oauthForm { margin-bottom: var(--space-3); }
+  .card .divider { margin-bottom: var(--space-3); }
+  .card .form { gap: var(--space-3); }
+  .card .roleLabel { margin-bottom: var(--space-1); }
+  .card .rolePicker button { min-height: 36px; }
+  .card label + div { margin-top: 0; }
+  .card input { min-height: 44px; padding-block: 9px; }
+  .card input:focus, .card input:focus-visible { padding-block: 8px; }
+  .card .forgot { margin-top: calc(-1 * var(--space-2)); }
+  .card .forgot a { min-height: 32px; }
+  .card .form > button[type="submit"] { min-height: 44px; padding-block: 10px; }
+  .card .signupPrompt { margin-top: var(--space-3); line-height: 1.5; }
+  .footer { padding: var(--space-2) 0; }
+}
+@media (max-height: 680px) and (min-height: 621px) {
+  .header { min-height: 48px; }
+  .main { padding-bottom: 0; }
+  .card, .cardFace { padding-block: var(--space-4); }
+  .card .formHeader { margin-bottom: var(--space-3); }
+  .footer { padding: var(--space-1) 0; }
+}
