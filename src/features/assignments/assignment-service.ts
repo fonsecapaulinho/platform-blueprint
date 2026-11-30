@@ -9,6 +9,10 @@ export type AssignmentView = Assignment & {
   student: Pick<Student, "id" | "name" | "level">;
   /** Recomputed on read: a stored "not-started" past its dueAt reads as "overdue". */
   status: AssignmentStatus;
+  /** null until the student saves a first answer. */
+  submissionId: string | null;
+  /** Activities answered so far — the number AssignmentCard shows as the current attempt. */
+  attemptCount: number;
 };
 
 /** UI contract. A production implementation must authorise every call on the server. */

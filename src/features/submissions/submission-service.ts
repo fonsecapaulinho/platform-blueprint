@@ -17,6 +17,7 @@ export type SubmissionView = Submission & {
 export interface SubmissionService {
   /** null when the student has not opened the assignment yet. */
   getForAssignment(assignmentId: string): Promise<Submission | null>;
+  get(submissionId: string): Promise<SubmissionView>;
   /** Creates the submission on first call; replaces the attempt for that activity afterwards. */
   saveAttempt(assignmentId: string, draft: AttemptDraft): Promise<Submission>;
   /** Rejects with ServiceError("conflict") if the assignment was already submitted. */

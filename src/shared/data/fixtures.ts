@@ -142,6 +142,9 @@ export const assignments: Assignment[] = [
   { id: "assignment-carla-interview", lessonId: "lesson-job-interview", studentId: "student-carla", assignedById: teacher.id, assignedAt: "2026-11-08T12:00:00.000Z", dueAt: "2026-12-05T23:59:00.000Z", status: "in-progress" },
   { id: "assignment-diego-phrasal", lessonId: "lesson-phrasal-verbs", studentId: "student-diego", assignedById: teacher.id, assignedAt: "2026-11-15T12:00:00.000Z", dueAt: null, status: "not-started" },
   { id: "assignment-elisa-phrasal", lessonId: "lesson-phrasal-verbs", studentId: "student-elisa", assignedById: teacher.id, assignedAt: "2026-10-01T12:00:00.000Z", dueAt: "2026-10-20T23:59:00.000Z", status: "overdue" },
+  // Open work for the demo student account, so page 05 can be walked through end to end.
+  { id: "assignment-ana-phrasal", lessonId: "lesson-phrasal-verbs", studentId: "student-ana", assignedById: teacher.id, assignedAt: "2026-11-20T12:00:00.000Z", dueAt: "2099-12-10T23:59:00.000Z", status: "not-started" },
+  { id: "assignment-ana-interview", lessonId: "lesson-job-interview", studentId: "student-ana", assignedById: teacher.id, assignedAt: "2026-11-22T12:00:00.000Z", dueAt: null, status: "not-started" },
 ];
 
 export const submissions: Submission[] = [
@@ -193,6 +196,27 @@ export const feedback: Feedback[] = [
     comment: "Good control of the regular forms. Two things to work on: \"leaved\" should be \"left\", and in the writing you repeat \"and\" where a full stop would read better. The story itself is clear and well ordered.",
     awardedPoints: 26,
     createdAt: "2026-11-07T09:00:00.000Z",
+  },
+  // Simulated AI feedback (S4.6): one settled, one still processing. No model is called.
+  {
+    id: "feedback-ana-past-ai",
+    submissionId: "submission-ana-past",
+    source: "ai",
+    teacherId: null,
+    state: "ready",
+    comment: "Your story follows a clear order and most past forms are correct. Check irregular verbs such as \"leave → left\", and vary your linking words (then, after that, later).",
+    awardedPoints: null,
+    createdAt: "2026-11-05T14:50:00.000Z",
+  },
+  {
+    id: "feedback-bruno-past-ai",
+    submissionId: "submission-bruno-past",
+    source: "ai",
+    teacherId: null,
+    state: "pending",
+    comment: "",
+    awardedPoints: null,
+    createdAt: "2026-11-18T18:27:00.000Z",
   },
 ];
 
