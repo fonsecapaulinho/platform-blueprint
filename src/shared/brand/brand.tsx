@@ -1,5 +1,12 @@
 import styles from "./brand.module.css";
 
 export function Brand() {
-  return <svg className={styles.brand} width="220" height="40" viewBox="0 0 264 48" role="img" aria-label="BLUEPRINT"><rect width="48" height="48" rx="12" fill="#15803d"/><path d="M13 11h13c7 0 11 4 11 9 0 3-2 5-4 6 3 1 5 4 5 7 0 6-5 10-12 10H13V11Zm7 7v6h6c3 0 4-1 4-3s-1-3-4-3h-6Zm0 12v6h6c3 0 5-1 5-3s-2-3-5-3h-6Z" fill="#fff" transform="translate(0 -3)"/><path d="M35 35h7v7h-7z" fill="#f9dc89"/><g fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="square" strokeLinejoin="round"><path d="M0 0h6c7 0 7 9 0 9H0m6 0c8 0 8 11 0 11H0V0" transform="translate(64 14)"/><path d="M0 0v20h11" transform="translate(87 14)"/><path d="M0 0v13c0 10 13 10 13 0V0" transform="translate(110 14)"/><path d="M12 0H0v20h12M0 9h9" transform="translate(133 14)"/><path d="M0 20V0h6c10 0 10 10 0 10H0" transform="translate(156 14)"/><path d="M0 20V0h6c10 0 10 10 0 10H0m6 0 8 10" transform="translate(179 14)"/><path d="M0 0h8M4 0v20M0 20h8" transform="translate(202 14)"/><path d="M0 20V0l13 20V0" transform="translate(219 14)"/><path d="M0 0h14M7 0v20" transform="translate(242 14)"/></g></svg>;
+  return <span className={styles.brand} role="img" aria-label="BLUEPRINT">
+    <svg className={styles.mark} viewBox="0 0 48 48" aria-hidden="true">
+      <rect width="48" height="48" rx="12" fill="#15803d"/>
+      <path fillRule="evenodd" fill="#fff" d="M14 11h12.2c5.6 0 9.1 2.9 9.1 7.3 0 2.8-1.4 4.8-3.7 5.8 3.1.9 5.2 3.5 5.2 7 0 5-3.9 7.9-9.8 7.9H14V11Zm6.2 5.3v6.1h5.3c2.3 0 3.6-1.1 3.6-3.05s-1.3-3.05-3.6-3.05h-5.3Zm0 11.1v6.3h5.9c2.5 0 3.9-1.2 3.9-3.15s-1.4-3.15-3.9-3.15h-5.9Z"/>
+      <circle cx="39.5" cy="8.5" r="3" fill="#f9dc89"/>
+    </svg>
+    <span className={styles.wordmark} aria-hidden="true">BLUE<span className={styles.accent}>PRINT</span></span>
+  </span>;
 }
