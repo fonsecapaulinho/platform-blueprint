@@ -1,1 +1,4 @@
-.brand { display: block; width: 220px; max-width: 100%; height: auto; flex-shrink: 0; color: var(--color-ink); }
+.brand { display: inline-flex; align-items: center; gap: .55em; flex-shrink: 0; font-size: var(--brand-size, 1.375rem); line-height: 1; color: var(--color-ink); white-space: nowrap; }
+.mark { width: 1.75em; height: 1.75em; }
+.wordmark { font-weight: 800; letter-spacing: .04em; }
+.accent { color: #15803d; }
