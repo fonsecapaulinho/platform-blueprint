@@ -13,6 +13,7 @@ export const workspaceMessages = {
     viewAll: "View all", assigned: "Assigned", studentList: "Your students", lessonList: "Your lessons",
     published: "Published", draft: "Draft", studentAssignments: "My assignments",
     loading: "Loading your workspace…", failure: "Your workspace could not be loaded.", retry: "Try again",
+    menu: "Menu", openMenu: "Open menu", closeMenu: "Close menu",
     status: { "in-progress": "In progress", "not-started": "Not started", reviewed: "Reviewed", submitted: "Submitted", overdue: "Overdue" },
     denied: (role: string) => `This page is only available in the ${role} workspace.`,
   },

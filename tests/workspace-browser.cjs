@@ -2,21 +2,52 @@ const assert = require("node:assert/strict");
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || "playwright");
 const base = process.env.WORKSPACE_TEST_URL || "http://localhost:3000";
 const widths = [320, 375, 768, 1024, 1440];
+const isMobile = width => width <= 768;
 
 async function checkLayout(page) {
   for (const width of widths) {
     await page.setViewportSize({ width, height: width < 600 ? 740 : 900 });
-    const layout = await page.evaluate(() => ({
-      fits: document.documentElement.scrollWidth <= innerWidth,
-      nav: getComputedStyle(document.querySelector("nav")).flexDirection,
-      linksFit: [...document.querySelectorAll("nav a, main a, header button")].every(el => {
-        const rect = el.getBoundingClientRect();
-        return rect.left >= 0 && rect.right <= innerWidth && rect.height >= 44;
-      }),
-    }));
-    assert.deepEqual(layout, { fits: true, nav: width <= 768 ? "row" : "column", linksFit: true },
+    await page.waitForTimeout(250);
+    const layout = await page.evaluate(() => {
+      const shown = el => { const s = getComputedStyle(el); return el.getClientRects().length > 0 && s.display !== "none" && s.visibility !== "hidden"; };
+      return {
+        fits: document.documentElement.scrollWidth <= innerWidth,
+        menuButton: shown(document.querySelector('button[aria-controls="workspace-menu"]')),
+        navVisible: shown(document.querySelector("#workspace-menu")),
+        targetsFit: [...document.querySelectorAll("#workspace-menu a, main a, header a, header button")]
+          .filter(shown)
+          .every(el => {
+            const rect = el.getBoundingClientRect();
+            return rect.left >= 0 && rect.right <= innerWidth && rect.height >= 44;
+          }),
+      };
+    });
+    const mobile = isMobile(width);
+    assert.deepEqual(layout, { fits: true, menuButton: mobile, navVisible: !mobile, targetsFit: true },
       `${page.url()} at ${width}px: ${JSON.stringify(layout)}`);
   }
+}
+
+async function checkDrawer(page) {
+  await page.setViewportSize({ width: 375, height: 740 });
+  const toggle = page.getByRole("button", { name: "Open menu" });
+  await toggle.click();
+  const drawer = page.getByRole("dialog", { name: "Menu" });
+  await drawer.waitFor();
+  assert.equal(await toggle.getAttribute("aria-expanded"), "true");
+  assert.equal(await page.evaluate(() => document.activeElement.getAttribute("aria-label")), "Close menu");
+  assert.equal(await page.locator("main").getAttribute("inert"), "");
+  assert(await drawer.getByRole("button", { name: "Sign out" }).isVisible());
+  await page.waitForFunction(() => document.querySelector("#workspace-menu").getBoundingClientRect().left === 0);
+  const box = await drawer.boundingBox();
+  assert(box.x >= 0 && box.x + box.width <= 375, `drawer outside viewport: ${JSON.stringify(box)}`);
+  await page.keyboard.press("Escape");
+  await drawer.waitFor({ state: "detached" });
+  assert.equal(await toggle.getAttribute("aria-expanded"), "false");
+  assert.equal(await page.evaluate(() => document.activeElement.getAttribute("aria-label")), "Open menu");
+  await toggle.click();
+  await page.mouse.click(360, 400);
+  await drawer.waitFor({ state: "detached" });
 }
 
 (async () => {
@@ -51,11 +82,15 @@ async function checkLayout(page) {
         [["Lesson library", "Lesson library"], ["Students", "Students"]];
       assert.equal(await nav.getByRole("link").count(), routes.length + 1);
       await checkLayout(page);
+      await checkDrawer(page);
       for (const [link, heading] of routes) {
         await page.setViewportSize({ width: 320, height: 740 });
-        await nav.getByRole("link", { name: link }).click();
+        await page.getByRole("button", { name: "Open menu" }).click();
+        await page.getByRole("dialog", { name: "Menu" }).getByRole("link", { name: link }).click();
+        await page.getByRole("status").filter({ hasText: "Loading your workspace" }).waitFor();
         await page.getByRole("heading", { name: heading, level: 1 }).waitFor();
-        assert.equal(await nav.locator('[aria-current="page"]').innerText(), link);
+        assert.equal(await page.getByRole("dialog", { name: "Menu" }).count(), 0);
+        assert.equal(await page.locator('#workspace-menu [aria-current="page"]').textContent(), link);
         assert(await page.locator("main li a").count());
         await checkLayout(page);
       }
@@ -66,7 +101,7 @@ async function checkLayout(page) {
       }
       assert.deepEqual(errors, []);
       await context.close();
-      console.log(`PASS ${role}: session, dashboard, navigation and layouts at ${widths.join(", ")}px`);
+      console.log(`PASS ${role}: session, skeletons, mobile menu, navigation and layouts at ${widths.join(", ")}px`);
     }
   } finally {
     await browser.close();

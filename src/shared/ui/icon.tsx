@@ -1,7 +1,9 @@
 import type { SVGProps } from "react";
 
-type IconName = "arrow" | "back" | "eye" | "eye-off" | "check" | "book" | "spark" | "home" | "people";
+type IconName = "arrow" | "back" | "eye" | "eye-off" | "check" | "book" | "spark" | "home" | "people" | "menu" | "close";
 const paths: Record<IconName, React.ReactNode> = {
+  menu: <path d="M4 7h16M4 12h16M4 17h16" />,
+  close: <path d="M6 6l12 12M18 6 6 18" />,
   home: <path d="m3 10 9-7 9 7M5 9v11h5v-6h4v6h5V9" />,
   people: <><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m1-15a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5"/></>,
   arrow: <path d="M5 12h14m-6-6 6 6-6 6" />,

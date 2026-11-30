@@ -1,6 +1,5 @@
-import { Feedback } from "@/shared/ui/feedback";
-import { workspaceMessages } from "@/features/workspace/workspace.translations";
+import { WorkspaceSkeleton } from "@/features/workspace/skeletons";
 
 export default function Loading() {
-  return <Feedback>{workspaceMessages["en-US"].loading}</Feedback>;
+  return <WorkspaceSkeleton/>;
 }

@@ -1,20 +1,38 @@
 .shell { display: grid; grid-template: auto 1fr / clamp(12rem, 19vw, 16rem) minmax(0, 1fr); min-height: 100dvh; background: var(--color-surface-soft); }
 .topbar { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--space-4); padding: var(--space-3) clamp(1rem, 3vw, 3rem); background: var(--color-surface); border-bottom: 1px solid var(--color-border); }
-.brand { width: 10rem; min-width: 0; }
+.brand { display: flex; align-items: center; width: 10rem; min-width: 0; min-height: 44px; }
 .role { font-size: .85rem; color: var(--color-muted); border-left: 1px solid var(--color-border); padding-left: var(--space-4); }
 .account { margin-left: auto; font-size: .875rem; overflow-wrap: anywhere; }
-.topbar button { min-height: 44px; padding: 0 var(--space-4); border: 1px solid var(--color-border); background: var(--color-surface); border-radius: var(--radius-pill); color: var(--color-ink); white-space: nowrap; }
-.topbar button:hover { background: var(--color-surface-soft); }
-.nav { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-6) var(--space-3); background: var(--color-surface); border-right: 1px solid var(--color-border); }
+.pill { min-height: 44px; padding: 0 var(--space-4); border: 1px solid var(--color-border); background: var(--color-surface); border-radius: var(--radius-pill); color: var(--color-ink); white-space: nowrap; }
+.pill:hover { background: var(--color-surface-soft); }
+.iconButton { display: inline-grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; padding: 0; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--color-ink); }
+.iconButton:hover { background: var(--color-surface-soft); }
+.menuButton, .drawerHeader, .drawerFooter, .backdrop { display: none; }
+.drawer { display: flex; flex-direction: column; background: var(--color-surface); border-right: 1px solid var(--color-border); }
+.nav { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-6) var(--space-3); }
 .nav a { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3); min-height: 44px; border-radius: var(--radius-sm); text-decoration: none; color: var(--color-muted); font-weight: 600; }
 .nav a:hover, .nav a[aria-current] { color: var(--color-primary-hover); background: var(--color-primary-soft); }
 .nav a[aria-current] { text-decoration: underline; text-underline-offset: .25em; font-weight: 750; }
 .main { width: 100%; max-width: 74rem; margin-inline: auto; padding: clamp(1rem, 4vw, 4rem); min-width: 0; overflow-wrap: anywhere; }
+
 @media (max-width: 48rem) {
-  .shell { grid-template: auto auto 1fr / minmax(0, 1fr); }
-  .topbar { justify-content: space-between; }
-  .account { display: none; }
-  .nav { flex-direction: row; flex-wrap: wrap; padding: var(--space-2) var(--space-3); border: 0; border-bottom: 1px solid var(--color-border); }
-  .nav a { font-size: .875rem; padding: var(--space-2); gap: var(--space-1); }
+  .shell { grid-template: auto 1fr / minmax(0, 1fr); }
+  .topbar { position: sticky; top: 0; z-index: 20; gap: var(--space-2); padding-inline: var(--space-2) var(--space-4); }
+  .menuButton { display: inline-grid; }
+  .account, .topbarSignOut { display: none; }
+  .role { margin-left: auto; }
+  .drawer {
+    position: fixed; z-index: 40; inset: 0 auto 0 0; width: min(18rem, 86vw); border-right: 0;
+    box-shadow: var(--shadow-card); transform: translateX(-100%); visibility: hidden;
+    transition: transform 220ms ease, visibility 0s linear 220ms;
+  }
+  .drawer[data-open="true"] { transform: none; visibility: visible; transition: transform 220ms ease; }
+  .drawerHeader { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); padding: var(--space-3) var(--space-2) var(--space-3) var(--space-5); border-bottom: 1px solid var(--color-border); }
+  .drawerRole { font-size: .85rem; font-weight: 650; color: var(--color-muted); }
+  .nav { flex: 1; overflow-y: auto; padding-top: var(--space-4); }
+  .drawerFooter { display: flex; flex-direction: column; align-items: stretch; gap: var(--space-3); padding: var(--space-4) var(--space-5) var(--space-6); border-top: 1px solid var(--color-border); font-size: .875rem; color: var(--color-muted); overflow-wrap: anywhere; }
+  .drawerFooter .pill { width: 100%; }
+  .backdrop { display: block; position: fixed; z-index: 30; inset: 0; background: rgb(37 35 51 / 45%); opacity: 0; pointer-events: none; transition: opacity 220ms ease; }
+  .backdrop[data-open="true"] { opacity: 1; pointer-events: auto; }
 }
 @media (max-width: 35rem) { .role { display: none; } }
