@@ -1,7 +1,7 @@
 import type { SelectHTMLAttributes } from "react";
 import styles from "./ui.module.css";
 
-export type SelectOption = { value: string; label: string };
+export type SelectOption = { value: string; label: string; disabled?: boolean };
 type SelectFieldProps = SelectHTMLAttributes<HTMLSelectElement> & {
   id: string;
   label: string;
@@ -21,7 +21,7 @@ export function SelectField({ id, label, options, placeholder, error, className 
       aria-describedby={error ? `${id}-error` : undefined}
     >
       <option value="">{placeholder}</option>
-      {options.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
+      {options.map((option) => <option key={option.value} value={option.value} disabled={option.disabled}>{option.label}</option>)}
     </select>
     {error && <p id={`${id}-error`} className={styles.error}>{error}</p>}
   </div>;
