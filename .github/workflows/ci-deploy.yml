@@ -48,11 +48,15 @@ jobs:
       # - name: End-to-end tests
       #   uses: cypress-io/github-action@v6
 
+      # .open-next is a dot-directory, which upload-artifact skips unless
+      # include-hidden-files is set. Fail loudly if the bundle is missing.
       - name: Upload worker bundle
         uses: actions/upload-artifact@v7
         with:
           name: open-next
           path: .open-next
+          include-hidden-files: true
+          if-no-files-found: error
           retention-days: 7
 
   deploy:
