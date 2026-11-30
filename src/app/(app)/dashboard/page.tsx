@@ -1,7 +1,10 @@
+import type { Metadata } from "next";
 import { requireSession } from "@/features/session/demo-session";
 import { StudentDashboard, TeacherDashboard } from "@/features/workspace/dashboards";
 import { workspaceMessages } from "@/features/workspace/workspace.translations";
 import { Feedback } from "@/shared/ui/feedback";
+
+export const metadata: Metadata = { title: "Overview" };
 
 export default async function DashboardPage({
   searchParams,
