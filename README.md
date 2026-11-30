@@ -29,8 +29,8 @@ Para login Google, configure as variáveis descritas em “Configurar Google OAu
 - `/forgot-password`: solicitação do código de recuperação por e-mail.
 - `/verify-code`: tela separada para informar o código de recuperação.
 - `/reset-password`: tela para criar e confirmar uma nova senha, após a etapa de código.
-- `/demo-access`: final ilustrativo do login mock.
-- `/dashboard`: área de destino protegida pela sessão Google.
+- O login de demonstração por e-mail em `/sign-in` leva diretamente ao `/dashboard` do perfil selecionado. `/demo-access` continua disponível como atalho opcional para explorar os perfis sem credenciais.
+- `/dashboard`: visão por perfil com sessão simulada. Aluno: tarefas pendentes e entregues, nível e acesso a `/assignments`. Professor: fila de revisão, aulas recentes, biblioteca (`/library`) e alunos (`/students`). Detalhes de atividade, edição e correção ainda são telas reservadas. A sessão de demonstração não autoriza acesso a dados reais.
 - English (US) interface, 404 page, reusable components, and design-system tokens.
 
 O login/cadastro Google usa Auth.js e sessão JWT assinada em cookie. O acesso Google precisa de um projeto OAuth do Google configurado no ambiente da aplicação; consulte “Configurar Google OAuth” abaixo. Cadastro por e-mail, banco de dados e persistência de perfis ainda não estão conectados. O rascunho de nome/e-mail/perfil da prévia é mantido apenas em `sessionStorage` da aba para preencher a etapa final; não armazena senha ou código. O perfil escolhido na tela de cadastro ainda não representa autorização nem é salvo em banco. O mock de e-mail/senha é interno e não exibe credenciais de acesso na interface.

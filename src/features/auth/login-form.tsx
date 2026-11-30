@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { useRouter } from "next/navigation";
+import { unstable_rethrow } from "next/navigation";
 import Link from "next/link";
 import { Button } from "@/shared/ui/button";
 import { GoogleIcon } from "@/shared/brand/google-icon";
@@ -16,6 +16,7 @@ import { loginMessages } from "./login-form.translations";
 import { emailError } from "./validation";
 import styles from "@/shared/layout/auth.module.css";
 import { signInWithGoogle } from "@/features/auth/actions";
+import { startDemoSession } from "@/features/session/actions";
 
 type LoginProps = { enableFlip?: boolean; googleError?: "not-configured" | "failed" };
 type LoginRole = "student" | "teacher";
@@ -29,7 +30,6 @@ export function LoginForm({ googleError, enableFlip = false }: LoginProps) {
 }
 
 function LoginFace({ googleError, role, onRoleChange }: LoginProps & { role: LoginRole; onRoleChange: (role: LoginRole) => void }) {
-  const router = useRouter();
   const { locale } = useLocale();
   const messages = loginMessages[locale];
   const lock = useRef(false);
@@ -59,9 +59,10 @@ function LoginFace({ googleError, role, onRoleChange }: LoginProps & { role: Log
     try {
       const result = await mockAuthService.signIn({ email, password, role });
       if (!result.ok) { setFailure(messages.loginFailed); return; }
-      form.reset();
-      router.push("/demo-access");
-    } catch { setFailure(messages.requestFailed); }
+      const session = new FormData();
+      session.set("role", role);
+      await startDemoSession(session);
+    } catch (error) { unstable_rethrow(error); setFailure(messages.requestFailed); }
     finally { lock.current = false; setPending(false); }
   }
 
@@ -70,6 +71,7 @@ function LoginFace({ googleError, role, onRoleChange }: LoginProps & { role: Log
     {googleError && <Feedback tone="error">{googleError === "not-configured" ? messages.googleNotConfigured : messages.googleFailed}</Feedback>}
     <form action={signInWithGoogle} className={styles.oauthForm}>
       <input type="hidden" name="flow" value="sign-in"/>
+      <input type="hidden" name="role" value={role}/>
       <Button type="submit" variant="secondary" className={styles.googleButton}>
         <GoogleIcon/>{messages.google}
       </Button>

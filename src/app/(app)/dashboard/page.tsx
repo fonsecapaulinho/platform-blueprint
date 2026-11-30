@@ -1,6 +1,6 @@
 import { requireSession } from "@/features/session/demo-session";
-import { PagePlaceholder } from "@/features/placeholder/page-placeholder";
-import { DashboardView } from "@/features/auth/dashboard-view";
+import { StudentDashboard, TeacherDashboard } from "@/features/workspace/dashboards";
+import { workspaceMessages } from "@/features/workspace/workspace.translations";
 import { Feedback } from "@/shared/ui/feedback";
 
 export default async function DashboardPage({
@@ -12,18 +12,13 @@ export default async function DashboardPage({
   const session = await requireSession();
 
   return (
-    <PagePlaceholder title="Dashboard" page="03" card="S2.4">
+    <>
       {denied !== undefined && (
         <Feedback tone="error">
-          That page is for {denied === "teacher" ? "teachers" : "students"}, and you are signed in
-          as a {session.user.role}.
+          {workspaceMessages["en-US"].denied(denied === "teacher" ? "teacher" : "student")}
         </Feedback>
       )}
-      <DashboardView
-        name={session.user.name}
-        email={session.user.email}
-        role={session.user.role}
-      />
-    </PagePlaceholder>
+      {session.user.role === "teacher" ? <TeacherDashboard {...session}/> : <StudentDashboard {...session}/>}
+    </>
   );
 }
