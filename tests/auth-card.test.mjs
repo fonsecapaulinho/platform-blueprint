@@ -7,7 +7,7 @@ import ts from 'typescript';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
-const source = fs.readFileSync(new URL('../src/shared/layout/auth-card.tsx', import.meta.url), 'utf8');
+const source = fs.readFileSync(new URL('../src/shared/layout/auth-card/auth-card.tsx', import.meta.url), 'utf8');
 const { outputText } = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2022, esModuleInterop: true } });
 const nodeRequire = createRequire(import.meta.url);
 const module = { exports: {} };

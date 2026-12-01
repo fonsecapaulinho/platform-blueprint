@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { requireRole, requireSession } from "@/features/session/demo-session";
+import { requireRole } from "@/features/session/demo-session";
 import { services } from "@/shared/data/services";
 import { isServiceError } from "@/shared/data/mock-transport";
 import { assignmentDraftSchema, cefrLevelSchema, lessonDraftSchema, type Answer, type LessonDraft } from "@/shared/domain";
@@ -12,8 +12,6 @@ export type ActionResult = {
   /** Echoed back so a form can restore what was typed after React resets it. */
   values?: Record<string, string>;
 };
-const idle: ActionResult = { ok: false, message: "" };
-
 function failure(error: unknown, fallback: string): ActionResult {
   if (isServiceError(error) && error.message) return { ok: false, message: error.message };
   return { ok: false, message: fallback };

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { requireRole } from "@/features/session/demo-session";
-import { LessonForm } from "@/features/lessons/lesson-form";
-import { PageHeader } from "@/features/workspace/components";
+import { LessonForm } from "@/features/lessons/lesson-form/lesson-form";
+import { PageHeader } from "@/features/workspace/components/components";
 import styles from "@/features/workspace/workspace.module.css";
 
 export const metadata: Metadata = { title: "Create lesson" };

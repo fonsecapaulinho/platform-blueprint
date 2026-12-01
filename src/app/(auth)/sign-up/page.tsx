@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SignUpForm } from "@/features/auth/sign-up-form";
+import { SignUpForm } from "@/features/auth/sign-up-form/sign-up-form";
 
 export const metadata: Metadata = { title: "Create account" };
 

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { requireRole } from "@/features/session/demo-session";
 import { services } from "@/shared/data/services";
-import { AssignmentCard, PageHeader, ResourceList } from "@/features/workspace/components";
-import { FilterBar } from "@/features/workspace/filter-bar";
+import { AssignmentCard, PageHeader, ResourceList } from "@/features/workspace/components/components";
+import { FilterBar } from "@/features/workspace/filter-bar/filter-bar";
 import { workspaceMessages } from "@/features/workspace/workspace.translations";
 import { assignmentStatusSchema } from "@/shared/domain";
 

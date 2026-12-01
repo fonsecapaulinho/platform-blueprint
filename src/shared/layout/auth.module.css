@@ -19,10 +19,7 @@
 .divider { display: flex; align-items: center; gap: 12px; color: var(--color-muted); font-size: .75rem; }
 .divider::before, .divider::after { content: ""; height: 1px; flex: 1; background: var(--color-border); }
 .signupPrompt { margin-top: 18px; color: var(--color-muted); font-size: .8125rem; text-align: center; }
-.userIdentity { margin-top: -8px; font-weight: 650; overflow-wrap: anywhere; }
 .userEmail { margin-top: 5px; color: var(--color-muted); font-size: .875rem; overflow-wrap: anywhere; }
-.userRole { margin-top: 8px; color: var(--color-muted); font-size: .875rem; }
-.signOutButton { min-height: 46px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: white; color: var(--color-ink); font-weight: 650; }
 .rolePicker { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface-soft); }
 .rolePicker button { min-height: 42px; border: 0; border-radius: calc(var(--radius-sm) - 3px); background: transparent; color: var(--color-muted); font-size: .875rem; font-weight: 600; }
 .rolePicker button[aria-pressed="true"] { background: white; color: var(--color-primary-hover); box-shadow: 0 1px 4px rgb(16 24 40 / 8%); }

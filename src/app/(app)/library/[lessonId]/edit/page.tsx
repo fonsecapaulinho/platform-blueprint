@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireRole } from "@/features/session/demo-session";
-import { LessonForm } from "@/features/lessons/lesson-form";
-import { PageHeader, StatusBadge } from "@/features/workspace/components";
+import { LessonForm } from "@/features/lessons/lesson-form/lesson-form";
+import { PageHeader, StatusBadge } from "@/features/workspace/components/components";
 import { services } from "@/shared/data/services";
 import { isServiceError } from "@/shared/data/mock-transport";
-import { Feedback } from "@/shared/ui/feedback";
+import { Feedback } from "@/shared/ui/feedback/feedback";
 import styles from "@/features/workspace/workspace.module.css";
 
 type Props = { params: Promise<{ lessonId: string }>; searchParams: Promise<{ saved?: string; duplicated?: string }> };

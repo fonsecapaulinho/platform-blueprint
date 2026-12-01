@@ -2,7 +2,7 @@
 
 import { useId, type ReactNode } from "react";
 import type { Activity, ActivityType, Answer, GapFillActivity, MultipleChoiceActivity, WritingActivity } from "@/shared/domain";
-import { Icon } from "@/shared/ui/icon";
+import { Icon } from "@/shared/ui/icon/icon";
 import styles from "./activities.module.css";
 
 export type Errors = Record<string, string>;

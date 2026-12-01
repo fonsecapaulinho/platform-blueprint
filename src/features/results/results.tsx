@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Activity, Attempt, Feedback as FeedbackEntry, Submission } from "@/shared/domain";
-import { Icon } from "@/shared/ui/icon";
-import { Card, date } from "@/features/workspace/components";
+import { Icon } from "@/shared/ui/icon/icon";
+import { Card, date } from "@/features/workspace/components/components";
 import styles from "@/features/activities/activities.module.css";
 import ws from "@/features/workspace/workspace.module.css";
 

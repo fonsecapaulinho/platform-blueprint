@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { requireRole } from "@/features/session/demo-session";
-import { AddStudentDialog } from "@/features/students/add-student-dialog";
-import { PageHeader, ResourceList, ResourceRow } from "@/features/workspace/components";
-import { FilterBar } from "@/features/workspace/filter-bar";
+import { AddStudentDialog } from "@/features/students/add-student-dialog/add-student-dialog";
+import { PageHeader, ResourceList, ResourceRow } from "@/features/workspace/components/components";
+import { FilterBar } from "@/features/workspace/filter-bar/filter-bar";
 import { workspaceMessages } from "@/features/workspace/workspace.translations";
 import { services } from "@/shared/data/services";
 import { cefrLevelSchema } from "@/shared/domain";
