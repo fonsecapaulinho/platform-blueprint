@@ -1,10 +1,10 @@
 @import "../shared/styles/tokens.css";
 
 * { box-sizing: border-box; }
-html { background: var(--color-canvas); }
+html { background: var(--color-canvas); scrollbar-gutter: stable; scroll-padding-top: 6rem; }
 body { margin: 0; color: var(--color-ink); font-family: var(--font-sans); line-height: 1.5; -webkit-font-smoothing: antialiased; }
-button, input { font: inherit; }
-button, a, input { -webkit-tap-highlight-color: transparent; }
+button, input, select, textarea { font: inherit; }
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 a { color: var(--color-primary); text-underline-offset: 0.2em; }
 a:hover { color: var(--color-primary-hover); }
 button { cursor: pointer; }
@@ -13,7 +13,7 @@ svg { display: block; flex-shrink: 0; }
 ::selection { background: var(--color-accent); color: var(--color-ink); }
 :focus-visible { outline: 3px solid var(--color-primary); outline-offset: 4px; }
 h1, h2, p { margin: 0; }
-.skip-link { position: fixed; z-index: 10; top: 12px; left: 12px; padding: 12px 20px; background: white; border-radius: 8px; transform: translateY(-200%); }
+.skip-link { position: fixed; z-index: 50; top: 12px; left: 12px; padding: 12px 20px; background: white; border-radius: var(--radius-sm); transform: translateY(-200%); }
 .skip-link:focus { transform: translateY(0); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
