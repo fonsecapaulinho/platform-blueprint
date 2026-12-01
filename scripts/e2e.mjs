@@ -1,4 +1,5 @@
 import { spawn } from "node:child_process";
+import { readFile, writeFile } from "node:fs/promises";
 import { setTimeout as sleep } from "node:timers/promises";
 import net from "node:net";
 import path from "node:path";
@@ -17,9 +18,18 @@ const env = {
   BLUEPRINT_E2E_SERVICE_URL: "http://127.0.0.1:3103",
   CYPRESS_BASE_URL: `http://127.0.0.1:${port}`,
 };
+const nextEnvPath = path.resolve("next-env.d.ts");
+const originalNextEnv = await readFile(nextEnvPath, "utf8");
+const generatedNextEnv = originalNextEnv.replace(
+  /import ["']\.\/\.next(?:-e2e)?\/(?:dev\/)?types\/(routes|root-params)\.d\.ts["'];/g,
+  'import "./.next-e2e/dev/types/$1.d.ts";',
+);
 const next = spawn(process.execPath, [path.resolve("node_modules/next/dist/bin/next"), "dev", "--webpack", "--port", String(port)], { env, stdio: "inherit" });
 let serverExit;
-next.on("exit", code => { serverExit = code ?? 1; });
+const nextExited = new Promise((resolve, reject) => {
+  next.once("error", reject);
+  next.once("exit", code => { serverExit = code ?? 1; resolve(); });
+});
 
 try {
   let ready = false;
@@ -46,4 +56,12 @@ try {
   process.exitCode = 1;
 } finally {
   next.kill();
+  await nextExited;
+  const currentNextEnv = await readFile(nextEnvPath, "utf8");
+  if (currentNextEnv === generatedNextEnv && currentNextEnv !== originalNextEnv) {
+    await writeFile(nextEnvPath, originalNextEnv);
+  } else if (currentNextEnv !== originalNextEnv) {
+    console.error("next-env.d.ts changed independently; it was not overwritten.");
+    process.exitCode = 1;
+  }
 }
