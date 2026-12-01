@@ -97,9 +97,9 @@ npm run cf:deploy
 ```
 
 `cf:preview` reads `.dev.vars`; use `.dev.vars.example` as a starting point.
-The CI workflow runs type checking, unit tests, a critical-severity dependency
-audit and the worker build on pull requests and pushes to `develop`. A
-successful push to `develop` deploys the same built artifact, using the
+The CI workflow runs type checking, unit tests, Cypress, a critical-severity
+dependency audit and the worker build on pull requests and pushes to `develop`.
+A successful push to `develop` deploys the same built artifact, using the
 `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets.
 Configure `AUTH_SECRET` as a Worker secret; the Google OAuth secrets are
 optional unless Google sign-in is used. Do not connect Cloudflare's Git

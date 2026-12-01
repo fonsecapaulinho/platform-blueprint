@@ -80,6 +80,25 @@ describe("Access and workspace", () => {
     cy.contains("5 / 200 words").should("be.visible");
   });
 
+  it("does not allow a reviewed assignment to be submitted again", () => {
+    cy.visit("/demo-access");
+    cy.contains("button", "Continue as a student").click();
+    cy.location("pathname").should("eq", "/dashboard");
+    cy.visit("/assignments/assignment-ana-past");
+    cy.contains("You already submitted this lesson.").should("be.visible");
+    cy.contains("button", "Submit answers").should("not.exist");
+    cy.contains("a", "See your results").should("have.attr", "href", "/results/submission-ana-past");
+  });
+
+  it("shows an existing teacher review to the student", () => {
+    cy.visit("/demo-access");
+    cy.contains("button", "Continue as a student").click();
+    cy.location("pathname").should("eq", "/dashboard");
+    cy.visit("/results/submission-ana-past");
+    cy.contains("From your teacher").should("be.visible");
+    cy.contains("Good control of the regular forms.").should("be.visible");
+  });
+
   it("has no detectable accessibility violations on the sign-in page", () => {
     cy.visit("/sign-in");
     cy.injectAxe();

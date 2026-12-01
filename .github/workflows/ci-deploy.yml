@@ -44,10 +44,6 @@ jobs:
       - name: Build worker
         run: npm run cf:build
 
-      # Enable once S1.6 lands Cypress.
-      # - name: End-to-end tests
-      #   uses: cypress-io/github-action@v6
-
       # .open-next is a dot-directory, which upload-artifact skips unless
       # include-hidden-files is set. Fail loudly if the bundle is missing.
       - name: Upload worker bundle
@@ -59,9 +55,30 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+  e2e:
+    name: Cypress end-to-end tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Run Cypress
+        uses: cypress-io/github-action@v6
+        with:
+          start: npm run dev -- --hostname 127.0.0.1 --port 3102
+          wait-on: http://127.0.0.1:3102/sign-in
+          wait-on-timeout: 120
+        env:
+          CYPRESS_BASE_URL: http://127.0.0.1:3102
+          NEXT_PUBLIC_MOCK_LATENCY_MS: 10
+
   deploy:
     name: Deploy to Cloudflare Workers
-    needs: verify
+    needs: [verify, e2e]
     if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
     runs-on: ubuntu-latest
     steps:
