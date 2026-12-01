@@ -1,6 +1,6 @@
 .students { margin: 0; padding: 0; border: 0; min-width: 0; }
 .students legend { padding: 0; margin-bottom: var(--space-2); font-size: .875rem; font-weight: 650; }
-.students ul { list-style: none; margin: 0; padding: var(--space-1); display: grid; gap: var(--space-2); max-height: 15rem; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
+.students ul { list-style: none; margin: 0; padding: var(--space-1); display: grid; gap: var(--space-2); max-height: 20rem; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
 .student { display: flex; align-items: center; gap: var(--space-3); min-height: 48px; padding: var(--space-2) var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-sm); cursor: pointer; }
 .student:has(input:checked) { border-color: var(--color-primary); background: var(--color-primary-soft); }
 .student:has(input:focus-visible) { outline: 3px solid var(--color-primary); outline-offset: 2px; }

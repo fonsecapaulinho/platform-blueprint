@@ -51,6 +51,8 @@ Caso uma fonte de marca seja aprovada futuramente, preferir WOFF2 local licencia
 | FormHeader | Eyebrow, único h1 e descrição da página |
 | Button | Variantes primary/secondary, pending e disabled; type padrão button |
 | TextField | Label, input, hint, erro e associação por aria-describedby |
+| SelectField | Lista de opções personalizada, navegação por teclado e envio do valor no formulário |
+| DateField | Campo de data editável com calendário personalizado e limites mínimo e máximo |
 | PasswordField | TextField com controle de visibilidade de senha |
 | Feedback | Mensagem info/error/success com status/alert |
 | Icon | Pequeno conjunto de SVGs decorativos locais |

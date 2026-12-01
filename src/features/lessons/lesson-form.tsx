@@ -183,10 +183,10 @@ export function LessonForm({ lesson }: { lesson: Lesson | null }) {
         error={err("lf-summary")} hint={`${model.summary.length}/400 characters. Students see this before starting.`}/>
       <div className={styles.pair}>
         <SelectField id="lf-level" label="Level" placeholder="Choose a level" value={model.level} error={err("lf-level")}
-          onChange={e => set("level", e.target.value as CefrLevel)} options={cefrLevelSchema.options.map(l => ({ value: l, label: l }))}/>
+          onChange={value => set("level", value as CefrLevel)} options={cefrLevelSchema.options.map(l => ({ value: l, label: l }))}/>
         <SelectField id="lf-status" label="Status" placeholder="Choose a status" value={model.status} error={err("lf-status")}
-          onChange={e => set("status", (e.target.value || "draft") as LessonStatus)}
-          options={[{ value: "draft", label: "Draft — only you can see it" }, { value: "published", label: "Published — can be assigned" }]}/>
+          onChange={value => set("status", (value || "draft") as LessonStatus)}
+          options={[{ value: "draft", label: "Draft (only you can see it)" }, { value: "published", label: "Published (can be assigned)" }]}/>
       </div>
     </fieldset>
 
@@ -197,7 +197,7 @@ export function LessonForm({ lesson }: { lesson: Lesson | null }) {
         <div className={styles.pair}>
           <TextField id={`lf-materials-${i}-title`} label="Title" value={r.title} onChange={e => setMaterial(i, { title: e.target.value })} error={err(`lf-materials-${i}-title`)}/>
           <SelectField id={`lf-materials-${i}-kind`} label="Type" placeholder="Type" value={r.kind}
-            onChange={e => setMaterial(i, { kind: (e.target.value || "link") as MaterialKind })}
+            onChange={value => setMaterial(i, { kind: (value || "link") as MaterialKind })}
             options={materialKindSchema.options.map(k => ({ value: k, label: k.toUpperCase() }))}/>
         </div>
         <TextField id={`lf-materials-${i}-url`} label="Address (URL)" type="url" inputMode="url" placeholder="https://" value={r.url}
@@ -237,7 +237,7 @@ export function LessonForm({ lesson }: { lesson: Lesson | null }) {
               <TextArea id={`lf-activities-${i}-q-${qi}-options`} label="Options (one per line)" rows={4} value={q.options}
                 onChange={e => setQ({ options: e.target.value })} error={err(`lf-activities-${i}-q-${qi}-options`)}/>
               <SelectField id={`lf-activities-${i}-q-${qi}-correct`} label="Correct option" placeholder="Choose the correct option" value={q.correct}
-                onChange={e => setQ({ correct: e.target.value })} options={options.map((text, k) => ({ value: String(k), label: text }))}/>
+                onChange={value => setQ({ correct: value })} options={options.map((text, k) => ({ value: String(k), label: text }))}/>
               {a.questions.length > 1 && <Button size="inline" variant="ghost" onClick={() => setActivity(i, { questions: a.questions.filter((_, k) => k !== qi) })}>
                 <Icon name="trash"/>Remove question {qi + 1}</Button>}
             </div>;
@@ -264,7 +264,7 @@ export function LessonForm({ lesson }: { lesson: Lesson | null }) {
       </div>)}
       <div className={styles.addRow}>
         <SelectField id="lf-new-type" label="New activity type" placeholder="Choose a type" value={newType}
-          onChange={e => setNewType((e.target.value || "multiple-choice") as ActivityRow["type"])}
+          onChange={value => setNewType((value || "multiple-choice") as ActivityRow["type"])}
           options={Object.entries(typeLabel).map(([value, label]) => ({ value, label }))}/>
         <Button size="inline" variant="secondary" onClick={addActivity}><Icon name="plus"/>Add activity</Button>
       </div>

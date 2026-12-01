@@ -1,8 +1,9 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useId, useRef, useState, useTransition } from "react";
+import { useEffect, useId, useState, useTransition } from "react";
 import { Icon } from "@/shared/ui/icon";
+import { SelectField } from "@/shared/ui/select-field";
 import { workspaceMessages } from "./workspace.translations";
 import styles from "./workspace.module.css";
 import ui from "@/shared/ui/ui.module.css";
@@ -22,7 +23,6 @@ export function FilterBar({ label, count, statuses, placeholder, statusLabel = m
   const id = useId();
   const [query, setQuery] = useState(params.get("q") ?? "");
   const [pending, startTransition] = useTransition();
-  const first = useRef(true);
 
   const push = (next: Record<string, string>) => {
     const search = new URLSearchParams(params.toString());
@@ -32,7 +32,7 @@ export function FilterBar({ label, count, statuses, placeholder, statusLabel = m
   };
 
   useEffect(() => {
-    if (first.current) { first.current = false; return; }
+    if (query.trim() === (params.get("q") ?? "")) return;
     const timer = setTimeout(() => push({ q: query.trim() }), 300);
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -49,11 +49,9 @@ export function FilterBar({ label, count, statuses, placeholder, statusLabel = m
         onChange={e => setQuery(e.target.value)}/>
     </div>
     {statuses && <div className={styles.filterStatus}>
-      <label htmlFor={`${id}-s`} className={styles.srOnly}>{statusLabel}</label>
-      <select id={`${id}-s`} className={ui.input} value={status} onChange={e => push({ status: e.target.value })}>
-        <option value="">{statusLabel === m.statusFilter ? m.allStatuses : `All (${statusLabel.toLowerCase()})`}</option>
-        {statuses.map(s => <option key={s.value} value={s.value}>{s.label}</option>)}
-      </select>
+      <SelectField id={`${id}-s`} label={statusLabel} hideLabel value={status}
+        placeholder={statusLabel === m.statusFilter ? m.allStatuses : `All (${statusLabel.toLowerCase()})`}
+        options={statuses} onChange={value => push({ status: value })}/>
     </div>}
     <p className={styles.filterCount} role="status" aria-live="polite" aria-busy={pending || undefined}>{m.results(count)}</p>
     {filtered && <button type="button" className={styles.linkButton} onClick={() => { setQuery(""); push({ q: "", status: "" }); }}>

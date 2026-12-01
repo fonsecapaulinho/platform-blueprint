@@ -4,9 +4,9 @@ import { useActionState, useEffect, useState } from "react";
 import { assignLesson, type ActionResult } from "@/features/workspace/actions";
 import { Button } from "@/shared/ui/button";
 import { Dialog } from "@/shared/ui/dialog";
+import { DateField } from "@/shared/ui/date-field";
 import { Feedback } from "@/shared/ui/feedback";
 import { SelectField } from "@/shared/ui/select-field";
-import { TextField } from "@/shared/ui/text-field";
 import ws from "@/features/workspace/workspace.module.css";
 import styles from "./assign-lesson-dialog.module.css";
 
@@ -20,7 +20,7 @@ export function AssignLessonDialog({ lessons, students, assigned, label = "Assig
   lessons: Option[]; students: Option[]; assigned: string[]; label?: string;
 }) {
   const subject = lessons.length === 1 ? lessons[0].title : students.length === 1 ? students[0].title : undefined;
-  return <Dialog label={label} icon="people" title="Assign lesson" description={subject ? `For: ${subject}` : undefined}>
+  return <Dialog label={label} icon="people" title="Assign lesson" size="large" description={subject ? `For: ${subject}` : undefined}>
     {close => <AssignForm lessons={lessons} students={students} assigned={assigned} close={close}/>}
   </Dialog>;
 }
@@ -45,7 +45,7 @@ function AssignForm({ lessons, students, assigned, close }: { lessons: Option[];
   }}>
     {lessons.length === 1 ? <input type="hidden" name="lessonId" value={lessonId}/> :
       <SelectField id="assign-lesson" name="lessonId" label="Lesson" value={lessonId} placeholder="Choose a lesson"
-        onChange={e => setLessonId(e.target.value)} error={noLesson ? "Choose a lesson." : undefined}
+        onChange={setLessonId} error={noLesson ? "Choose a lesson." : undefined}
         options={lessons.map(l => ({ value: l.id, label: l.detail ? `${l.title} (${l.detail})` : l.title,
           disabled: students.length === 1 && assigned.includes(`${students[0].id}:${l.id}`) }))}/>}
 
@@ -65,7 +65,7 @@ function AssignForm({ lessons, students, assigned, close }: { lessons: Option[];
 
     {students.length === 1 && lessonId && isAssigned(students[0].id) && <Feedback tone="error">This lesson is already assigned to this student.</Feedback>}
 
-    <TextField id="assign-due" name="dueAt" type="date" label="Due date (optional)" min={today}/>
+    <DateField id="assign-due" name="dueAt" label="Due date (optional)" min={today}/>
     <p id="assign-count" className={styles.count} role="status">
       {recipients.length} {recipients.length === 1 ? "student" : "students"} selected
     </p>

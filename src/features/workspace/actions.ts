@@ -64,7 +64,7 @@ export async function createStudent(_: ActionResult, form: FormData): Promise<Ac
     const student = await services.students.create(user.id, { name, email, level: level.data, teacherId: user.id });
     revalidatePath("/students");
     revalidatePath("/dashboard");
-    return { ok: true, message: `${student.name} was added. No invitation email was sent — this is a demo.` };
+    return { ok: true, message: `${student.name} was added. No invitation email was sent because this is a demo.` };
   } catch (error) {
     if (isServiceError(error) && error.code === "conflict") return { ok: false, message: "Check the highlighted fields.", fieldErrors: { email: "A student with this email already exists." }, values };
     return { ...failure(error, "The student could not be added. Try again."), values };
@@ -101,7 +101,7 @@ export async function submitAssignment(assignmentId: string, attempts: { activit
     return { ok: true, message: "Your answers were submitted.", submissionId: submission.id };
   } catch (error) {
     if (isServiceError(error) && error.code === "conflict") return { ok: false, message: "This assignment was already submitted." };
-    return failure(error, "Your answers could not be submitted. They are still here — try again.");
+    return failure(error, "Your answers could not be submitted. They are still here. Try again.");
   }
 }
 
