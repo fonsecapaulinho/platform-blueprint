@@ -44,6 +44,10 @@ try {
     await sleep(1000);
   }
   if (!ready) throw new Error("E2E server did not become ready.");
+  const warmup = await fetch(`${env.CYPRESS_BASE_URL}/dashboard`, { redirect: "manual" });
+  if (warmup.status !== 307 && warmup.status !== 308) {
+    throw new Error(`E2E dashboard warmup returned HTTP ${warmup.status}, expected a session redirect.`);
+  }
   const command = process.argv.includes("--open") ? "open" : "run";
   const cypress = spawn(process.execPath, [path.resolve("node_modules/cypress/bin/cypress"), command], { env, stdio: "inherit" });
   const code = await new Promise((resolve, reject) => {
