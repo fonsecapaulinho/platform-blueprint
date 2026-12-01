@@ -60,7 +60,9 @@ threshold.
 The older browser scripts in `tests/` use Playwright and a separately running
 application; Playwright is not currently a project dependency. The
 `test:browser` and `test:workspace` scripts can be configured with
-`AUTH_TEST_URL` and `WORKSPACE_TEST_URL`, respectively.
+`AUTH_TEST_URL` and `WORKSPACE_TEST_URL`, respectively. Tests are grouped by
+area (`auth`, `domain`, `ui`, and `workspace`); shared utilities live in
+`tests/helpers`.
 
 ## Project structure
 

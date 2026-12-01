@@ -6,7 +6,7 @@ import { createRequire } from 'node:module';
 import ts from 'typescript';
 
 /** Loads a TypeScript module in-process, resolving relative and "@/" imports the way tsconfig does. */
-const root = url.fileURLToPath(new URL('../', import.meta.url));
+const root = url.fileURLToPath(new URL('../../', import.meta.url));
 const nodeRequire = createRequire(import.meta.url);
 const cache = new Map();
 
