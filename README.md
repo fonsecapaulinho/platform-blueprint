@@ -51,11 +51,12 @@ provider secrets, never in the repository.
 
 ## Tests
 
-`npm test` runs the Node.js unit tests. With the application running locally,
-`npm run e2e` opens Cypress and `npm run e2e:ci` runs the current Cypress
-scenarios headlessly. Set `CYPRESS_BASE_URL` to use a different local address.
-The Cypress suite is still being expanded and does not yet enforce a coverage
-threshold.
+`npm test` runs the Node.js unit tests. `npm run e2e` opens Cypress and
+`npm run e2e:ci` runs it headlessly. Both commands start an isolated development
+server on port 3102 and a test-only mock service on loopback port 3103.
+The mutable test fixtures are reset for each assignment workflow; the mock
+service is disabled outside development. The Cypress suite does not yet
+enforce a coverage threshold.
 
 The older browser scripts in `tests/` use Playwright and a separately running
 application; Playwright is not currently a project dependency. The

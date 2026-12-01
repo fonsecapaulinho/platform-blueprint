@@ -69,12 +69,7 @@ jobs:
       - name: Run Cypress
         uses: cypress-io/github-action@v6
         with:
-          start: npm run dev -- --hostname 127.0.0.1 --port 3102
-          wait-on: http://127.0.0.1:3102/sign-in
-          wait-on-timeout: 120
-        env:
-          CYPRESS_BASE_URL: http://127.0.0.1:3102
-          NEXT_PUBLIC_MOCK_LATENCY_MS: 10
+          command: npm run e2e:ci
 
   deploy:
     name: Deploy to Cloudflare Workers

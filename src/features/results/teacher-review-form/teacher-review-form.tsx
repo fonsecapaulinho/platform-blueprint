@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useRef } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { useFocusFirstError } from "@/shared/ui/use-focus-error";
 import { saveReview, type ActionResult } from "@/features/workspace/actions";
 import { Button } from "@/shared/ui/button/button";
@@ -13,6 +13,8 @@ export function TeacherReviewForm({ submissionId, maxPoints, comment, awardedPoi
   submissionId: string; maxPoints: number; comment: string; awardedPoints: number | null; submitted: boolean;
 }) {
   const [state, action, pending] = useActionState<ActionResult, FormData>(saveReview, { ok: false, message: "" });
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => { setHydrated(true); }, []);
   const formRef = useRef<HTMLFormElement>(null);
   useFocusFirstError(formRef, state);
   const errors = state.fieldErrors ?? {};
@@ -23,12 +25,12 @@ export function TeacherReviewForm({ submissionId, maxPoints, comment, awardedPoi
     <form ref={formRef} action={action} className={ws.form} noValidate key={JSON.stringify(state)}>
       <input type="hidden" name="submissionId" value={submissionId}/>
       <input type="hidden" name="maxPoints" value={maxPoints}/>
-      <TextArea id="review-comment" name="comment" label="Feedback for the student" defaultValue={values?.comment ?? comment} required minLength={10}
+      <TextArea id="review-comment" name="comment" label="Feedback for the student" defaultValue={values?.comment ?? comment} required minLength={10} disabled={!hydrated}
         error={errors.comment} hint="At least 10 characters. The student sees this exactly as written."/>
       <TextField id="review-points" name="awardedPoints" label={`Points (0–${maxPoints})`} type="number" inputMode="numeric"
-        min={0} max={maxPoints} step={1} defaultValue={values?.awardedPoints ?? awardedPoints ?? ""} error={errors.awardedPoints} hint="Leave empty to grade later."/>
+        min={0} max={maxPoints} step={1} disabled={!hydrated} defaultValue={values?.awardedPoints ?? awardedPoints ?? ""} error={errors.awardedPoints} hint="Leave empty to grade later."/>
       {state.message && <Feedback tone={state.ok ? "success" : "error"}>{state.message}</Feedback>}
-      <Button type="submit" pending={pending} size="inline">{pending ? "Saving…" : "Save feedback"}</Button>
+      <Button type="submit" pending={pending} disabled={!hydrated} size="inline">{pending ? "Saving…" : "Save feedback"}</Button>
     </form>}
   </section>;
 }

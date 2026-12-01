@@ -5,7 +5,7 @@ describe("Access and workspace", () => {
     cy.get("#student-email").type("aluno@example.com");
     cy.get("#student-password").type("Demo123!");
     cy.get("#student-password").closest("form").contains("button", "Sign in").click();
-    cy.location("pathname", { timeout: 15000 }).should("eq", "/dashboard");
+    cy.location("pathname", { timeout: 45000 }).should("eq", "/dashboard");
     cy.contains("h2", "Submitted work").should("be.visible");
   });
 

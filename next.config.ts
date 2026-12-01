@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  ...(process.env.NODE_ENV === "development" && process.env.BLUEPRINT_E2E_SERVICE_URL
+    ? { distDir: ".next-e2e", agentRules: false, typescript: { tsconfigPath: "tsconfig.e2e.json" } }
+    : {}),
   poweredByHeader: false,
   allowedDevOrigins: ["127.0.0.1"],
   async headers() {

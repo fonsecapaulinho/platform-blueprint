@@ -13,8 +13,8 @@
     "test": "node --test \"tests/**/*.test.mjs\"",
     "test:browser": "node tests/auth/auth-browser.cjs",
     "test:workspace": "node tests/workspace/workspace-browser.cjs",
-    "e2e": "cypress open",
-    "e2e:ci": "cypress run",
+    "e2e": "node scripts/e2e.mjs --open",
+    "e2e:ci": "node scripts/e2e.mjs",
     "cf:build": "opennextjs-cloudflare build",
     "cf:preview": "opennextjs-cloudflare preview",
     "cf:deploy": "opennextjs-cloudflare deploy"
