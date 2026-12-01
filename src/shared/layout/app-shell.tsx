@@ -69,7 +69,10 @@ function Topbar({ role, name, open, onOpen, toggle }: {
     </button>
     <Link href="/dashboard" className={styles.brand}><Brand/></Link>
     <span className={styles.role}>{m[role]}</span>
-    <span className={styles.account}>{name}</span>
+    <span className={styles.account}>
+      <span className={styles.avatar} aria-hidden="true">{name.trim().split(/\s+/).slice(0, 2).map(part => part[0]).join("")}</span>
+      {name}
+    </span>
     <div className={styles.topbarSignOut}><SignOut label={m.signOut}/></div>
   </header>;
 }

@@ -30,9 +30,9 @@ export function Card({ children, as: Tag = "section", className = "", ...rest }:
   return <Tag className={`${styles.panel} ${className}`} {...rest}>{children}</Tag>;
 }
 
-export function DashboardSummary({ metrics }: { metrics: { label: string; value: string | number }[] }) {
-  return <dl className={styles.summary}>{metrics.map(({ label, value }) =>
-    <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>;
+export function DashboardSummary({ metrics }: { metrics: { label: string; value: string | number; icon?: IconName; tone?: "lavender" | "peach" | "mint" }[] }) {
+  return <dl className={styles.summary}>{metrics.map(({ label, value, icon, tone }) =>
+    <div key={label} data-tone={tone}><dt>{icon && <span className={styles.metricIcon}><Icon name={icon}/></span>}{label}</dt><dd>{value}</dd></div>)}</dl>;
 }
 
 type BadgeStatus = AssignmentStatus | LessonStatus;

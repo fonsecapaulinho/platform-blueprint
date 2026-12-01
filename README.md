@@ -13,6 +13,10 @@ npm run dev
 
 Abra http://localhost:3000. A raiz redireciona para `/sign-in`.
 
+O acesso por http://127.0.0.1:3000 também é permitido para os recursos de desenvolvimento e o HMR. A lista `allowedDevOrigins` em `next.config.ts` libera somente esse endereço de loopback adicional; não use curingas. Depois de alterar essa configuração, reinicie o servidor e recarregue a página para descartar bundles antigos.
+
+As telas de autenticação, as áreas de aluno/professor e os diálogos compartilham cores, bordas, tipografia de sistema e sombras de `src/shared/styles/tokens.css`. A rolagem permanece natural em telas com conteúdo extenso, com barras de ação fixadas próximas à base e espaço reservado para a barra de rolagem, sem ocultar conteúdo.
+
 ```sh
 npm run typecheck
 npm run build

@@ -1,9 +1,9 @@
 .shell { min-height: 100svh; padding: 0 clamp(20px, 5vw, 64px); display: flex; flex-direction: column; background: var(--color-canvas); }
 .header { width: 100%; min-height: 88px; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
 .main { width: 100%; min-width: 0; max-width: 440px; flex: 1; margin: 0 auto; padding: 16px 0 32px; display: flex; align-items: center; }
-.card { width: 100%; min-width: 0; overflow-wrap: anywhere; background: white; padding: clamp(24px, 5vw, 36px); border: 1px solid rgb(255 255 255 / 90%); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
+.card { width: 100%; min-width: 0; overflow-wrap: anywhere; background: var(--color-surface); padding: clamp(24px, 5vw, 36px); border: 1px solid var(--color-border); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
 .formHeader { margin-bottom: 24px; }
-.formHeader h1 { font-size: clamp(1.6rem, 5vw, 1.9rem); line-height: 1.2; letter-spacing: -.045em; font-weight: 750; margin-bottom: 8px; }
+.formHeader h1 { font-size: clamp(1.6rem, 5vw, 1.9rem); line-height: 1.25; letter-spacing: -.035em; font-weight: 700; margin-bottom: 8px; text-wrap: balance; }
 .formHeader > p:last-child { color: var(--color-muted); font-size: .9375rem; line-height: 1.5; }
 .form { display: grid; gap: 18px; }
 .statusText { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -25,14 +25,14 @@
 .signOutButton { min-height: 46px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: white; color: var(--color-ink); font-weight: 650; }
 .rolePicker { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface-soft); }
 .rolePicker button { min-height: 42px; border: 0; border-radius: calc(var(--radius-sm) - 3px); background: transparent; color: var(--color-muted); font-size: .875rem; font-weight: 600; }
-.rolePicker button[aria-pressed="true"] { background: white; color: var(--color-ink); box-shadow: 0 1px 4px rgb(16 24 40 / 12%); }
+.rolePicker button[aria-pressed="true"] { background: white; color: var(--color-primary-hover); box-shadow: 0 1px 4px rgb(16 24 40 / 8%); }
 .roleLabel { color: var(--color-muted); font-size: .75rem; font-weight: 600; }
 .signupRole { min-width: 0; margin: 0; padding: 0; border: 0; }
 .signupRole legend { margin-bottom: 8px; padding: 0; }
 .codeInput { letter-spacing: .25em; text-align: center; font-variant-numeric: tabular-nums; }
 .successHeading { outline: none; }
 .successHeading:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 6px; }
-.successIcon { display: grid; place-items: center; height: 48px; width: 48px; background: var(--color-success-soft); color: var(--color-success); border-radius: 50%; margin-bottom: 20px; }
+.successIcon { display: grid; place-items: center; height: 48px; width: 48px; background: var(--color-primary-soft); color: var(--color-success); border-radius: var(--radius-md); margin-bottom: 20px; }
 .result { display: grid; gap: 16px; }
 .linkButton { min-height: 50px; display: flex; justify-content: center; align-items: center; gap: 12px; border-radius: var(--radius-sm); padding: 12px 18px; color: white; background: var(--color-primary); text-decoration: none; font-size: .9375rem; font-weight: 650; }
 .linkButton:hover { color: white; background: var(--color-primary-hover); }
@@ -119,5 +119,19 @@
   .card .formHeader { margin-bottom: var(--space-3); }
   .card .form { gap: var(--space-2); }
   .card .backRow { margin-top: var(--space-1); }
+  .footer { padding: var(--space-1) 0; }
+}
+@media (max-height: 620px) {
+  .card, .cardFace { padding: var(--space-3) var(--space-4); }
+  .card .formHeader { margin-bottom: var(--space-2); }
+  .card .formHeader h1 { margin-bottom: var(--space-1); font-size: 1.375rem; }
+  .card .oauthForm, .card .divider { margin-bottom: var(--space-2); }
+  .card .form { gap: var(--space-2); }
+  .card .roleLabel { margin-bottom: var(--space-1); }
+  .card .rolePicker button { min-height: 44px; }
+  .card label + div { margin-top: 0; }
+  .card .forgot { margin-top: 0; }
+  .card .forgot a { min-height: 44px; }
+  .card .signupPrompt { margin-top: var(--space-2); line-height: 1.5; }
   .footer { padding: var(--space-1) 0; }
 }

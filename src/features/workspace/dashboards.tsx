@@ -17,8 +17,9 @@ export async function StudentDashboard({ user, level }: Session) {
   return <>
     <PageHeader label={m.student} title={m.welcome(user.name)} description={m.studentIntro}
       actions={next && <Link className={buttonClass()} href={`/assignments/${next.id}`}>{m.continueNext} <Icon name="arrow"/></Link>}/>
-    <DashboardSummary metrics={[{ label: m.active, value: todo.length }, { label: m.finished, value: done.length },
-      ...(level ? [{ label: m.level, value: level }] : [])]}/>
+    <DashboardSummary metrics={[{ label: m.active, value: todo.length, icon: "book", tone: "lavender" },
+      { label: m.finished, value: done.length, icon: "check", tone: "mint" },
+      ...(level ? [{ label: m.level, value: level, icon: "spark" as const, tone: "peach" as const }] : [])]}/>
     <PendingWorkList title={m.upNext} items={todo.slice(0, 3).map(a => toPending(a, "student"))} empty={m.allClear} all="/assignments"/>
     <PendingWorkList title={m.recent} items={done.slice(0, 3).map(a => toPending(a, "student"))} empty={m.noRecent}/>
   </>;
@@ -36,8 +37,9 @@ export async function TeacherDashboard({ user }: Session) {
         <Link className={buttonClass()} href="/library/new"><Icon name="plus"/>{m.newLesson}</Link>
         <Link className={buttonClass("secondary")} href="/students?add=1"><Icon name="user"/>{m.addStudent}</Link>
       </>}/>
-    <DashboardSummary metrics={[{ label: m.pending, value: queue.length }, { label: m.students, value: students.length },
-      { label: m.lessons, value: lessons.length }]}/>
+    <DashboardSummary metrics={[{ label: m.pending, value: queue.length, icon: "clock", tone: "peach" },
+      { label: m.students, value: students.length, icon: "people", tone: "lavender" },
+      { label: m.lessons, value: lessons.length, icon: "book", tone: "mint" }]}/>
     <PendingWorkList title={m.queue} empty={m.noReviews}
       emptyAction={<Link href="/library">{m.assignSomething}</Link>}
       items={queue.map(item => ({ key: item.id, href: `/results/${item.id}`, title: item.lesson.title,
