@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { requireSession } from "@/features/session/demo-session";
-import { StudentDashboard, TeacherDashboard } from "@/features/workspace/dashboards";
+import { StudentDashboard, TeacherDashboard } from "@/features/workspace/dashboards/dashboards";
 import { workspaceMessages } from "@/features/workspace/workspace.translations";
-import { Feedback } from "@/shared/ui/feedback";
+import { Feedback } from "@/shared/ui/feedback/feedback";
 
 export const metadata: Metadata = { title: "Overview" };
 

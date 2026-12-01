@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireRole } from "@/features/session/demo-session";
-import { LessonPlayer } from "@/features/activities/lesson-player";
-import { LessonContent } from "@/features/lessons/lesson-content";
-import { PageHeader, StatusBadge, dueLabel } from "@/features/workspace/components";
+import { LessonPlayer } from "@/features/activities/lesson-player/lesson-player";
+import { LessonContent } from "@/features/lessons/lesson-content/lesson-content";
+import { PageHeader, StatusBadge, dueLabel } from "@/features/workspace/components/components";
 import { services } from "@/shared/data/services";
 import { isServiceError } from "@/shared/data/mock-transport";
-import { buttonClass } from "@/shared/ui/button";
-import { Feedback } from "@/shared/ui/feedback";
+import { buttonClass } from "@/shared/ui/button/button";
+import { Feedback } from "@/shared/ui/feedback/feedback";
 import styles from "@/features/workspace/workspace.module.css";
 
 type Params = { params: Promise<{ assignmentId: string }> };

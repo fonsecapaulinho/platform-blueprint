@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { requireRole } from "@/features/session/demo-session";
-import { LessonCard } from "@/features/lessons/lesson-card";
-import { PageHeader, ResourceList } from "@/features/workspace/components";
-import { FilterBar } from "@/features/workspace/filter-bar";
+import { LessonCard } from "@/features/lessons/lesson-card/lesson-card";
+import { PageHeader, ResourceList } from "@/features/workspace/components/components";
+import { FilterBar } from "@/features/workspace/filter-bar/filter-bar";
 import { workspaceMessages } from "@/features/workspace/workspace.translations";
 import { services } from "@/shared/data/services";
 import { cefrLevelSchema, lessonStatusSchema } from "@/shared/domain";
-import { buttonClass } from "@/shared/ui/button";
-import { Icon } from "@/shared/ui/icon";
+import { buttonClass } from "@/shared/ui/button/button";
+import { Icon } from "@/shared/ui/icon/icon";
 
 export const metadata: Metadata = { title: "Lesson library" };
 const m = workspaceMessages["en-US"];
