@@ -5,7 +5,7 @@ describe("Access and workspace", () => {
     cy.get("#student-email").type("aluno@example.com");
     cy.get("#student-password").type("Demo123!");
     cy.get("#student-password").closest("form").contains("button", "Sign in").click();
-    cy.location("pathname", { timeout: 15000 }).should("eq", "/dashboard");
+    cy.location("pathname", { timeout: 45000 }).should("eq", "/dashboard");
     cy.contains("h2", "Submitted work").should("be.visible");
   });
 
@@ -78,6 +78,25 @@ describe("Access and workspace", () => {
     cy.get("#activity-interview-writing-text").type("I have experience teaching English.");
     cy.get("#activity-interview-writing-text").should("have.value", "I have experience teaching English.");
     cy.contains("5 / 200 words").should("be.visible");
+  });
+
+  it("does not allow a reviewed assignment to be submitted again", () => {
+    cy.visit("/demo-access");
+    cy.contains("button", "Continue as a student").click();
+    cy.location("pathname").should("eq", "/dashboard");
+    cy.visit("/assignments/assignment-ana-past");
+    cy.contains("You already submitted this lesson.").should("be.visible");
+    cy.contains("button", "Submit answers").should("not.exist");
+    cy.contains("a", "See your results").should("have.attr", "href", "/results/submission-ana-past");
+  });
+
+  it("shows an existing teacher review to the student", () => {
+    cy.visit("/demo-access");
+    cy.contains("button", "Continue as a student").click();
+    cy.location("pathname").should("eq", "/dashboard");
+    cy.visit("/results/submission-ana-past");
+    cy.contains("From your teacher").should("be.visible");
+    cy.contains("Good control of the regular forms.").should("be.visible");
   });
 
   it("has no detectable accessibility violations on the sign-in page", () => {

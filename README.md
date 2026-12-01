@@ -51,16 +51,19 @@ provider secrets, never in the repository.
 
 ## Tests
 
-`npm test` runs the Node.js unit tests. With the application running locally,
-`npm run e2e` opens Cypress and `npm run e2e:ci` runs the current Cypress
-scenarios headlessly. Set `CYPRESS_BASE_URL` to use a different local address.
-The Cypress suite is still being expanded and does not yet enforce a coverage
-threshold.
+`npm test` runs the Node.js unit tests. `npm run e2e` opens Cypress and
+`npm run e2e:ci` runs it headlessly. Both commands start an isolated development
+server on port 3102 and a test-only mock service on loopback port 3103.
+The mutable test fixtures are reset for each assignment workflow; the mock
+service is disabled outside development. The Cypress suite does not yet
+enforce a coverage threshold.
 
 The older browser scripts in `tests/` use Playwright and a separately running
 application; Playwright is not currently a project dependency. The
 `test:browser` and `test:workspace` scripts can be configured with
-`AUTH_TEST_URL` and `WORKSPACE_TEST_URL`, respectively.
+`AUTH_TEST_URL` and `WORKSPACE_TEST_URL`, respectively. Tests are grouped by
+area (`auth`, `domain`, `ui`, and `workspace`); shared utilities live in
+`tests/helpers`.
 
 ## Project structure
 
@@ -84,6 +87,10 @@ only hides generated output, dependencies and local-only files in Explorer and
 search; it does not remove them. Source and project configuration remain
 visible.
 
+The npm overrides for `terser` and `ws` apply security fixes to pinned
+transitive dependencies of OpenNext and Miniflare. Revisit them when those
+upstream packages update their pinned versions.
+
 ## Cloudflare deployment
 
 The staging application uses OpenNext on Cloudflare Workers:
@@ -95,9 +102,9 @@ npm run cf:deploy
 ```
 
 `cf:preview` reads `.dev.vars`; use `.dev.vars.example` as a starting point.
-The CI workflow runs type checking, unit tests, a critical-severity dependency
-audit and the worker build on pull requests and pushes to `develop`. A
-successful push to `develop` deploys the same built artifact, using the
+The CI workflow runs type checking, unit tests, Cypress, a critical-severity
+dependency audit and the worker build on pull requests and pushes to `develop`.
+A successful push to `develop` deploys the same built artifact, using the
 `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets.
 Configure `AUTH_SECRET` as a Worker secret; the Google OAuth secrets are
 optional unless Google sign-in is used. Do not connect Cloudflare's Git

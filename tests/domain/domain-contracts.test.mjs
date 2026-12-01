@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { loadTs } from './load-ts.mjs';
+import { loadTs } from '../helpers/load-ts.mjs';
 
 const domain = loadTs('src/shared/domain/index.ts');
 const fixtures = loadTs('src/shared/data/fixtures.ts');

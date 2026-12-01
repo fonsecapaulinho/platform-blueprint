@@ -34,19 +34,13 @@ jobs:
       - name: Unit tests
         run: npm test
 
-      # Fails only on critical advisories. This is what would have caught
-      # Next 16.4.0. Kept off `high` on purpose: the Cloudflare build chain
-      # pulls dev-only transitive highs that never reach the deployed worker.
+      # The existing deployment gate fails on critical advisories.
       - name: Security audit
         run: npm audit --audit-level=critical
 
       # Runs `next build` and then bundles the Cloudflare worker.
       - name: Build worker
         run: npm run cf:build
-
-      # Enable once S1.6 lands Cypress.
-      # - name: End-to-end tests
-      #   uses: cypress-io/github-action@v6
 
       # .open-next is a dot-directory, which upload-artifact skips unless
       # include-hidden-files is set. Fail loudly if the bundle is missing.
@@ -59,9 +53,25 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+  e2e:
+    name: Cypress end-to-end tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Run Cypress
+        uses: cypress-io/github-action@v6
+        with:
+          command: npm run e2e:ci
+
   deploy:
     name: Deploy to Cloudflare Workers
-    needs: verify
+    needs: [verify, e2e]
     if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
     runs-on: ubuntu-latest
     steps:
