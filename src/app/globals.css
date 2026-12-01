@@ -8,7 +8,8 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 a { color: var(--color-primary); text-underline-offset: 0.2em; }
 a:hover { color: var(--color-primary-hover); }
 button { cursor: pointer; }
-button:disabled { cursor: wait; }
+button:disabled { cursor: not-allowed; }
+button:disabled[aria-busy="true"] { cursor: wait; }
 svg { display: block; flex-shrink: 0; }
 ::selection { background: var(--color-accent); color: var(--color-ink); }
 :focus-visible { outline: 3px solid var(--color-primary); outline-offset: 4px; }

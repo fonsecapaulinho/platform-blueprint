@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { Button } from "@/shared/ui/button";
 import { GoogleIcon } from "@/shared/brand/google-icon";
 import { TextField } from "@/shared/ui/text-field";
+import { DateField } from "@/shared/ui/date-field";
 import { SelectField } from "@/shared/ui/select-field";
 import { PasswordField } from "@/shared/ui/password-field";
 import { Feedback } from "@/shared/ui/feedback";
@@ -132,7 +133,9 @@ function SignUpFace({ googleError, initialDraft, role, onRoleChange }: SignUpPro
     setErrors(nextErrors);
     const firstInvalid = Object.entries(nextErrors).find(([, error]) => error)?.[0];
     if (firstInvalid) {
-      (event.currentTarget.elements.namedItem(firstInvalid) as HTMLInputElement)?.focus();
+      const element = event.currentTarget.elements.namedItem(firstInvalid);
+      if (firstInvalid === "country") document.getElementById(`signup-country-${role}`)?.focus();
+      else if (element instanceof HTMLElement) element.focus();
       return;
     }
 
@@ -243,17 +246,16 @@ function SignUpFace({ googleError, initialDraft, role, onRoleChange }: SignUpPro
           value={email}
           readOnly
         />
-        <TextField
+        <DateField
           id={`signup-birth-date-${role}`}
           name="birthDate"
           label={messages.birthDate}
-          type="date"
           lang={locale}
           autoComplete="bday"
           max={maxBirthDate}
           required
           value={birthDate}
-          onChange={(event) => setBirthDate(event.target.value)}
+          onChange={setBirthDate}
           error={errors.birthDate}
         />
         <SelectField
@@ -265,7 +267,7 @@ function SignUpFace({ googleError, initialDraft, role, onRoleChange }: SignUpPro
           options={countryOptions}
           required
           value={country}
-          onChange={(event) => setCountry(event.target.value)}
+          onChange={setCountry}
           error={errors.country}
         />
         <PasswordField

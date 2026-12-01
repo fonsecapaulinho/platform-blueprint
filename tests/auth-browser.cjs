@@ -32,7 +32,7 @@ fs.mkdirSync(screenshots,{recursive:true});
  await page.goto(`${base}/sign-up`);await page.getByRole('button',{name:'Teacher',exact:true}).click();
  await page.locator('#signup-name-teacher').fill('Alice Smith');await page.getByRole('textbox',{name:'Email',exact:true}).fill('alice@example.com');await page.getByRole('button',{name:'Continue',exact:true}).click();
  await page.getByLabel('Verification code').fill('928461');await page.getByRole('button',{name:'Continue',exact:true}).click();await page.waitForURL('**/complete-sign-up');
- await page.getByLabel('Date of birth').fill('1995-05-15');await page.getByLabel('Country of origin').selectOption('BR');
+ await page.getByLabel('Date of birth',{exact:true}).fill('1995-05-15');await page.getByRole('button',{name:'Country of origin'}).click();await page.getByRole('option',{name:'Brazil',exact:true}).click();
  await page.getByLabel('Password',{exact:true}).fill('Alice!9RiverMoon');await page.getByLabel('Confirm password',{exact:true}).fill('Alice!9RiverMoon');await page.getByRole('button',{name:'Complete sign-up',exact:true}).click();
  assert.equal(await page.getByLabel('Password',{exact:true}).getAttribute('aria-invalid'),'true');
  await page.getByLabel('Password',{exact:true}).fill('Cedar!9RiverMoon');await page.getByLabel('Confirm password',{exact:true}).fill('Cedar!9RiverMoon');

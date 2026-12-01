@@ -7,5 +7,5 @@
 .meta { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); font-size: .8125rem; color: var(--color-muted); }
 .meta li { display: inline-flex; align-items: center; gap: .35em; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: auto; padding-top: var(--space-3); border-top: 1px solid var(--color-border); }
-.actions form { display: contents; }
+.actions > form { display: contents; }
 .note { margin: 0 0 0 auto; font-size: .8125rem; color: var(--color-muted); }

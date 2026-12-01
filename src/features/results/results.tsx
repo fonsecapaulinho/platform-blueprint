@@ -15,7 +15,7 @@ export function ScoreSummary({ submission, totalPoints, awardedPoints }: {
   const correct = scored.reduce((s, x) => s + x.correct, 0), total = scored.reduce((s, x) => s + x.total, 0);
   const score = submission.score ?? (scored.length === 0 ? null : { correct, total, percentage: total ? Math.round((correct / total) * 100) : 0 });
   const metrics = [
-    { label: "Automatic score", value: score ? `${score.percentage}%` : "—",
+    { label: "Automatic score", value: score ? `${score.percentage}%` : "Not available",
       detail: score ? `${score.correct} of ${score.total} correct` : "Nothing auto-scored" },
     { label: "Teacher's grade", value: awardedPoints === null ? "Pending" : `${awardedPoints}/${totalPoints}`, detail: "points" },
     { label: "Submitted", value: submission.submittedAt ? date.format(new Date(submission.submittedAt)) : "Not yet", detail: "" },
@@ -80,7 +80,7 @@ export function FeedbackPanel({ entries, viewer }: { entries: FeedbackEntry[]; v
     <section className={ws.feedbackBlock} data-source="ai" aria-labelledby="fb-ai">
       <h3 id="fb-ai"><Icon name="spark" width="18" height="18"/> AI suggestion <span className={ws.tag}>Simulated</span></h3>
       {!ai ? <p className={ws.empty}>AI feedback is not available for this submission.</p>
-        : ai.state === "pending" ? <p className={ws.empty} role="status">Processing — check back in a few minutes.</p>
+        : ai.state === "pending" ? <p className={ws.empty} role="status">Processing. Check back in a few minutes.</p>
         : ai.state === "failed" ? <p className={ws.empty}>AI feedback could not be generated. The teacher&apos;s review is not affected.</p>
         : <p>{ai.comment}</p>}
     </section>
@@ -93,7 +93,7 @@ export function AttemptHistory({ attempts, activities, selected, basePath }: {
 }) {
   return <Card aria-labelledby="attempts-title">
     <div className={ws.panelHeading}><h2 id="attempts-title">Attempts</h2></div>
-    {attempts.length === 0 ? <p className={ws.empty}>No attempts yet.</p> : <ul className={ws.list}>
+    {attempts.length === 0 ? <p className={ws.empty}>No attempts yet.</p> : <ul className={`${ws.list} ${ws.attemptList}`}>
       <li><Link className={ws.row} href={basePath} aria-current={selected === null ? "page" : undefined}>
         <span className={ws.rowText}><strong>All activities</strong><small>{attempts.length} attempts</small></span></Link></li>
       {attempts.map(a => {

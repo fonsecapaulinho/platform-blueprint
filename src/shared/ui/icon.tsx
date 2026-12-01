@@ -1,9 +1,10 @@
 import type { SVGProps } from "react";
 
 export type IconName = "arrow" | "back" | "eye" | "eye-off" | "check" | "book" | "spark" | "home" | "people" | "menu" | "close"
-  | "search" | "plus" | "edit" | "copy" | "clock" | "circle" | "half" | "alert" | "file" | "link" | "video" | "audio" | "trash" | "user";
+  | "search" | "plus" | "edit" | "copy" | "clock" | "circle" | "half" | "alert" | "file" | "link" | "video" | "audio" | "trash" | "user" | "calendar";
 const paths: Record<IconName, React.ReactNode> = {
   search: <><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></>,
+  calendar: <><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></>,
   plus: <path d="M12 5v14M5 12h14" />,
   edit: <path d="M4 20h4L19 9l-4-4L4 16v4Zm10-14 4 4" />,
   copy: <><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></>,

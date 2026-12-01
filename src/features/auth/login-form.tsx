@@ -77,7 +77,7 @@ function LoginFace({ googleError, role, onRoleChange }: LoginProps & { role: Log
       </Button>
     </form>
     <div className={styles.divider}><span>{messages.divider}</span></div>
-    <form onSubmit={submit} className={styles.form} noValidate aria-label={`${messages.formLabel} — ${messages[role]}`}>
+    <form onSubmit={submit} className={styles.form} noValidate aria-label={`${messages.formLabel} (${messages[role]})`}>
       <div>
         <span className={styles.roleLabel} id={`${role}-role-label`}>{messages.roleLabel}</span>
         <div className={styles.rolePicker} role="group" aria-labelledby={`${role}-role-label`}>
