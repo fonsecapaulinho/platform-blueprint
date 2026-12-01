@@ -34,9 +34,7 @@ jobs:
       - name: Unit tests
         run: npm test
 
-      # Fails only on critical advisories. This is what would have caught
-      # Next 16.4.0. Kept off `high` on purpose: the Cloudflare build chain
-      # pulls dev-only transitive highs that never reach the deployed worker.
+      # The existing deployment gate fails on critical advisories.
       - name: Security audit
         run: npm audit --audit-level=critical
 

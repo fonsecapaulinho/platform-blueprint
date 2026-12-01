@@ -87,6 +87,10 @@ only hides generated output, dependencies and local-only files in Explorer and
 search; it does not remove them. Source and project configuration remain
 visible.
 
+The npm overrides for `terser` and `ws` apply security fixes to pinned
+transitive dependencies of OpenNext and Miniflare. Revisit them when those
+upstream packages update their pinned versions.
+
 ## Cloudflare deployment
 
 The staging application uses OpenNext on Cloudflare Workers:
